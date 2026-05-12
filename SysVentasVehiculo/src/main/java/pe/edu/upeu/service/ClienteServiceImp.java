@@ -1,0 +1,45 @@
+package pe.edu.upeu.service;
+
+import jakarta.inject.Singleton;
+import jakarta.transaction.Transactional;
+import pe.edu.upeu.model.Cliente;
+import pe.edu.upeu.repository.ClienteRepositoy;
+
+import java.util.List;
+
+@Transactional
+@Singleton
+
+public class ClienteServiceImp implements ClienteService{
+    private  final ClienteRepositoy repo;
+
+    public ClienteServiceImp(ClienteRepositoy repo) {
+        this.repo = repo;
+    }
+
+    @Override
+    public Cliente save(Cliente c) {
+        return repo.save(c);
+    }
+
+    @Override
+    public Cliente update(Cliente c) {
+        return repo.update(c);
+    }
+
+    @Override
+    public List<Cliente> findAll() {
+        return repo.findAll();
+    }
+
+    @Override
+    public void delate(String id) {
+        repo.deleteById(id);
+
+    }
+
+    @Override
+    public boolean existsById(String id) {
+        return repo.existsById(id);
+    }
+}
